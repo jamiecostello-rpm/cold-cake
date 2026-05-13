@@ -2397,6 +2397,20 @@ h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 600; line-height: 1.
     @media (max-width: 700px) {
       .vis-grid { grid-template-columns: 1fr; }
     }
+
+    /* iPad / tablet fix: let slides scroll internally when content overflows */
+    @media (max-width: 1366px) {
+      .deck { height: auto; min-height: 100vh; overflow: visible; }
+      .slide {
+        position: relative;
+        inset: auto;
+        min-height: 100vh;
+        padding: 60px 32px 80px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .slide:not(.active) { display: none; }
+    }
   </style>
 </head>
 <body>
